@@ -1,0 +1,5 @@
+name: "pleasant_motion"
+title: "Pleasant Motion"
+description: "気持ちのいいアニメーションにするスキル。アプリ／Space／Webの動きを「意味のある動きか」で審査し、連続性・即応・自然な着地・中断可能性・節度・一貫性の7原則で設計・実装・検証する。バネ（スプリング）は手段の一つとして位置づけ、解析解バネのw/zプリセットと素のJS実装、形モーフのルール、プラットフォーム別（Compose／View／Flutter／SwiftUI／Web）の対応表、モーション・トークンと納品前クオリティゲート10項目を正本化している。Fluid（useFluid/fluidui, MIT）の試作実証が発端。"
+category: "Design"
+include_in_prompt: true
