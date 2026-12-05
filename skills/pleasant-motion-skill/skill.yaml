@@ -1,4 +1,4 @@
-name: "pleasant-motion"
+name: "pleasant-motion-skill"
 title: "Pleasant Motion"
 description: "気持ちのいいアニメーションにするスキル。動きを「意味のある動きか」で審査し、7原則（意味が先／連続性／即応／自然な着地／中断可能／節度／静けさ）で設計・実装・検証する。バネは手段の一つ。解析解バネ（依存ゼロの実装）、モーション・トークン（整定時間・行き過ぎ・各プラットフォーム換算つき）、View Transitions／linear() などWebの手段、Playwrightで数値測定する納品前ゲート10項目を収録。"
 category: "Design"

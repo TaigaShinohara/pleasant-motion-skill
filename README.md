@@ -15,7 +15,7 @@
 ## 構成
 
 ```
-skills/pleasant-motion/
+skills/pleasant-motion-skill/
 ├── SKILL.md                      本体（原則・手段・トークン・ゲート）
 ├── skill.yaml                    レジストリ用メタデータ
 ├── assets/spring.mjs             解析解バネ + rAFループ（依存ゼロ）
@@ -32,11 +32,11 @@ skills/pleasant-motion/
 
 ## インストール
 
-`skills/pleasant-motion/` フォルダを、利用するエージェントのスキルディレクトリ（例：プロジェクトの `.claude/skills/`）へコピーします。`SKILL.md` 冒頭の frontmatter（`name` / `description`）が登録情報です。`name` はディレクトリ名と一致しています。
+`skills/pleasant-motion-skill/` フォルダを、利用するエージェントのスキルディレクトリ（例：プロジェクトの `.claude/skills/`）へコピーします。`SKILL.md` 冒頭の frontmatter（`name` / `description`）が登録情報です。`name` はディレクトリ名と一致しています。
 
 ## 使い方
 
-> `pleasant-motion` を使って、この画面のアニメーションを気持ちよくして。意味のない動きは削って。
+> `pleasant-motion-skill` を使って、この画面のアニメーションを気持ちよくして。意味のない動きは削って。
 
 > このダイアログの開閉、なんか気持ち悪い。原則に沿って見直して。
 
@@ -45,7 +45,7 @@ skills/pleasant-motion/
 要 Node.js 18+。`probe-motion.mjs` のみ Playwright が必要です。
 
 ```bash
-cd skills/pleasant-motion
+cd skills/pleasant-motion-skill
 node scripts/test-spring.mjs        # 実装のセルフチェック
 node scripts/spring-metrics.mjs     # トークンの整定時間・行き過ぎ・換算
 node scripts/probe-motion.mjs examples/demo.html --trigger "[data-tab='2']" --watch "#pill"
