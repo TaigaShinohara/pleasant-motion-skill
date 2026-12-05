@@ -1,12 +1,12 @@
 ---
-name: pleasant-motion
+name: pleasant-motion-skill
 description: Design, implement and audit UI animation so it feels good — judge each motion by "does it mean something", then apply the principles (continuity, instant response, soft landing, interruptibility, restraint, calm) with measurable gates. Springs are one tool, not the goal. Use for "add animation", "make it feel smooth/natural", "review the motion", page/screen transitions, state changes, number/chart updates, drag, reward effects. アニメーションを入れて／動きを気持ちよくして／モーションを見直して／ヌルヌルさせて、と言われたときに使う。
 license: MIT
 metadata:
   version: "1.1.0"
 ---
 
-# pleasant-motion — 気持ちのいいアニメーションにする
+# pleasant-motion-skill — 気持ちのいいアニメーションにする
 
 ## 芯
 

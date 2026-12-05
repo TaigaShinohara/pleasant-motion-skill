@@ -5,8 +5,8 @@ material informed parts of it and is acknowledged here, with its license text, a
 
 ## Fluid (useFluid/fluidui)
 
-- Used for: the formulation of the closed-form spring step in `skills/pleasant-motion/assets/spring.mjs`,
-  and the shape-morph rules summarised in `skills/pleasant-motion/references/morph.md`
+- Used for: the formulation of the closed-form spring step in `skills/pleasant-motion-skill/assets/spring.mjs`,
+  and the shape-morph rules summarised in `skills/pleasant-motion-skill/references/morph.md`
   (rewritten here, checked against upstream's `fluid-metamorph` skill on 2026-12-05).
 - Source: https://github.com/useFluid/fluidui (`@usefluid/motion`)
 - The closed-form solution of the damped harmonic oscillator itself is standard textbook

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Measure a real page's motion against the pleasant-motion quality gates (Playwright).
+// Measure a real page's motion against the pleasant-motion-skill quality gates (Playwright).
 //
 //   node probe-motion.mjs <url|file.html> --trigger "#rand" --watch "#bar"
 //   node probe-motion.mjs demo.html --trigger "[data-tab='2']" --watch "#pill" --interrupt "[data-tab='0']" --interrupt-after 80
