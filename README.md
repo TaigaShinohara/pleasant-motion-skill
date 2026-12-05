@@ -1,48 +1,62 @@
 # Pleasant Motion Skill — 気持ちのいいアニメーションにする
 
-アプリ／Space／Web の動きを「気持ちよく」するための、AI エージェント向けスキルです。
+アプリ／Web の動きを「気持ちよく」するための、AI エージェント向けスキルです。
 
 > **芯：** 気持ちよさは目的、バネは手段。動かす前に「この動きは何を伝えるか」を決め、伝え終わったら静かに止まる。
 
-## 発端
+## できること
 
-React 向けモーションライブラリ Fluid（useFluid/fluidui、MIT）の調査と、そのバネ計算を素の JavaScript に書き写した試作（ピルタブ／数字カウンター／カードから育つダイアログの3デモ）での実証から生まれました。ただしスキル自体は Fluid 専用ではなく、対象は Web（HTML/CSS/JS）、Android（Kotlin・View／Compose）、Flutter、iOS を横断します。
+- 画面の「変わるもの」を棚卸しし、各変化に**意味**（状態変化／因果／空間の連続／フィードバック／喜び）を割り当てる。意味が付かない変化は「動かさない」と決める。
+- **7原則**（意味が先／連続性／即応／自然な着地／中断可能／節度／静けさの尊重）で設計・審査する。
+- 手段を選ぶ：連続的に追随する動き＝バネ、再生し切る一発＝イージング（CSS／View Transitions）、小さな変化＝動かさない。
+- **トークン**で画面間の一貫性を担保する。バネは整定時間・行き過ぎ量・各プラットフォームの換算値つき。
+- **納品前ゲート10項目**を、可能なものは**数値で**検証する（Playwright の測定スクリプト付き）。
 
-## スキルがすること
+## 構成
 
-- 画面の「変わるもの」を棚卸しし、各変化に意味（状態変化／因果／空間の連続／フィードバック／喜び）を割り当てる。意味が付かない変化は「動かさない」と決める
-- 原則7か条（意味が先／連続性／即応／自然な着地／中断可能／節度／静けさの尊重）で動きを設計・審査する
-- 手段を選ぶ：割り込まれる動き＝バネ、再生し切る一発＝イージング、小さな変化＝動かさない
-- モーション・トークン（時間3種＋バネ4プリセット、w/z 方式）で画面間の一貫性を担保する
-- 納品前クオリティゲート10項目（割り込みテスト、reduced-motion、フレーム列での目視など）で検証する
-
-## スキル構成
-
-`skills/pleasant_motion/`
-
-- `SKILL.md` — 本体（原則7か条、手段の選び方、トークン、アンチパターン、クオリティゲート）
-- `references/spring-and-morph.md` — 解析解バネの式と素のJS実装、プラットフォーム別対応表、形モーフ（Metamorph）の6ルール、数値・グラフの追随
+```
+skills/pleasant-motion/
+├── SKILL.md                      本体（原則・手段・トークン・ゲート）
+├── skill.yaml                    レジストリ用メタデータ
+├── assets/spring.mjs             解析解バネ + rAFループ（依存ゼロ）
+├── references/
+│   ├── spring-recipes.md         指標・使い方・換算（Compose/Flutter/SwiftUI）・ドラッグ
+│   ├── web-platform.md           CSS / linear() / View Transitions / reduced-motion
+│   └── morph.md                  形モーフ専用（必要なときだけ）
+├── scripts/
+│   ├── spring-metrics.mjs        整定時間・行き過ぎ・換算・linear() 生成
+│   ├── test-spring.mjs           実装のセルフチェック
+│   └── probe-motion.mjs          ページの動きを測るプローブ（Playwright）
+└── examples/demo.html            ピル／数字＋棒／カードから育つダイアログ
+```
 
 ## インストール
 
-このリポジトリを取得し、`skills/pleasant_motion/` フォルダをスキルディレクトリへコピーしてください。
-
-- skills-updater を使う場合：`update-skills.sh` の対象に含まれています（1行で導入・更新できます）。
-- `SKILL.md` 冒頭の frontmatter（name / description）が登録情報になります。
+`skills/pleasant-motion/` フォルダを、利用するエージェントのスキルディレクトリ（例：プロジェクトの `.claude/skills/`）へコピーします。`SKILL.md` 冒頭の frontmatter（`name` / `description`）が登録情報です。`name` はディレクトリ名と一致しています。
 
 ## 使い方
 
-対象を指定して依頼します。
-
-> `pleasant_motion` を使って、この画面のアニメーションを気持ちよくして。意味のない動きは削って。
+> `pleasant-motion` を使って、この画面のアニメーションを気持ちよくして。意味のない動きは削って。
 
 > このダイアログの開閉、なんか気持ち悪い。原則に沿って見直して。
 
-## 状態
+## 検証（任意・Web）
 
-- 現在の版は 1.0.0 です（2026-11-29 初版公開）。
-- バネの数式・プリセット・形モーフのルールは Fluid（MIT License）由来で、出典は各ファイルに明記しています。
+要 Node.js 18+。`probe-motion.mjs` のみ Playwright が必要です。
+
+```bash
+cd skills/pleasant-motion
+node scripts/test-spring.mjs        # 実装のセルフチェック
+node scripts/spring-metrics.mjs     # トークンの整定時間・行き過ぎ・換算
+node scripts/probe-motion.mjs examples/demo.html --trigger "[data-tab='2']" --watch "#pill"
+```
+
+## 状態と範囲
+
+- 版：1.1.0。変更点は `CHANGELOG.md`。
+- 測定スクリプトの検証環境は Chromium のみ。ネイティブ（Compose／Flutter／SwiftUI）は換算値と閾値を提供し、測定は各環境のツールで行います。
+- 実機でしか分からない体感（触り心地）は、このスキルでは判定しません。
 
 ## ライセンス
 
-MIT License
+MIT License（`LICENSE`）。第三者の表記は `THIRD_PARTY_NOTICES.md`（Fluid、MIT）を参照してください。
